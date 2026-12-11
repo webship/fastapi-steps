@@ -167,7 +167,10 @@ When(/^(?:I |we )?authorize the API docs as "([^"]+)"$/, async function (handle)
   await dialog.waitFor({ state: 'hidden', timeout: h.WAIT.docs }).catch(() => {});
 });
 
-/** Try an operation out: open it, "Try it out", the body when there is one, "Execute", and wait for the answer. */
+/**
+ * Try an operation out: open it, "Try it out", the body when there is one, "Execute", wait for the answer, and hide
+ * the bearer token in the Curl box.
+ */
 async function tryOut(world, method, wanted, docString) {
   const page = world.page;
   await docsDrawn(world);
@@ -199,7 +202,32 @@ async function tryOut(world, method, wanted, docString) {
     if (!loading && status.trim()) break;
     await h.pause(100);
   }
+  await maskCurlToken(op);
   world.fastapiDocsOperation = { method, path: wanted };
+}
+
+/**
+ * Hide the bearer token in the operation's Curl box once the answer is there: `-H 'Authorization: Bearer …'` reads
+ * `-H 'Authorization: Bearer ******'`, as the Authorize dialog shows an applied token. The request has been sent and
+ * the answer is read from its own cell, so only what the page shows changes, and a failing check's screenshot carries
+ * no token. Each text node is masked where it is; when the highlighting splits the header over several nodes, the
+ * box's text is written again as plain text.
+ */
+async function maskCurlToken(op) {
+  await op.evaluate((o) => {
+    const header = /(Authorization:\s*Bearer\s+)[^\s'"\\]+/gi;
+    for (const box of o.querySelectorAll('.curl-command')) {
+      const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (header.test(node.nodeValue)) node.nodeValue = node.nodeValue.replace(header, '$1******');
+        header.lastIndex = 0;
+      }
+      if (/Authorization:\s*Bearer\s+(?!\*{6})[^\s'"\\]/i.test(box.textContent)) {
+        const code = box.querySelector('pre, code, .curl') || box;
+        code.textContent = code.textContent.replace(header, '$1******');
+      }
+    }
+  }).catch(() => {});
 }
 
 /**
