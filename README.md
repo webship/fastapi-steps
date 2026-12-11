@@ -171,6 +171,11 @@ did not come back fails the scenario, with what is left.
   `aria-invalid="true"`.
 - **The docs**: Swagger UI drawn (its script loaded, the operations listed); its dialogs and buttons by their names
   (the Authorize dialog's own button is named "Apply given OAuth2 credentials", its `aria-label`).
+- **The token in the docs**: after `When I try out "…" in the API docs` has its answer, and before anything is
+  checked, the docs' Curl box reads `-H 'Authorization: Bearer ******'`, as the Authorize dialog shows an applied
+  token. The request was sent with the real token; only what the page shows changes, so a failing check's screenshot
+  in the report carries no token. What can still carry it: the network log and a HAR file, when a project turns them
+  on, and a video of the browser, which records the Curl box in the moment before it is masked.
 - **The schema**: read once a run; the token address from its `securitySchemes` (OAuth2's password flow); an answer
   checked against the response schema of its operation and status with ajv (JSON Schema 2020-12, OpenAPI 3.1's
   dialect, with its formats), which comes with webship-js.
