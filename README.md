@@ -278,6 +278,10 @@ image, starts Postgres 18 and the mail catcher (`.github/demo/compose.yml`, thei
 template's `prestart.sh` (migrations, the first superuser), starts the app on `127.0.0.1:8501` with one worker, and
 makes the normal account through the API. `remove-demo.sh` takes it all away but the images it pulled.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT (see `LICENSE`).
