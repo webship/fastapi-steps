@@ -2,6 +2,10 @@
 
 # fastapi-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/fastapi-steps) · [GitHub](https://github.com/webship/fastapi-steps) · [Issues](https://github.com/webship/fastapi-steps/issues) · [Releases](https://github.com/webship/fastapi-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/fastapi-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for FastAPI apps, for [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser
 automation harness built on Playwright and Cucumber-js.
 
@@ -96,6 +100,8 @@ site's front page shows, following its redirects on the same host. It finds this
 them is suggested. An app whose front page is its own front end, as the full-stack template's is, is not, so add the
 pack by name there. The Workspace's FastAPI plugin adds it in the testing setup of an app of its builder.
 
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-fastapi`](https://webship.co/docs/webship-workspace/1.0.x/plugins/fastapi) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-fastapi#install).
+
 ## Quick start
 
 ```gherkin
@@ -122,6 +128,17 @@ Feature: The API and its front end
     And the app's call should have been accepted
     And the app should show the message "Item created successfully"
 ```
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of FastAPI (the build makes them with its own tools).
+
+| User | Role in FastAPI | What they can do |
+| --- | --- | --- |
+| `admin` | superuser | Manages users and items |
+| `user` | user | Own items |
+
+Roles as FastAPI documents them: https://github.com/fastapi/full-stack-fastapi-template/blob/master/backend/app/models.py
 
 ## Test users
 
